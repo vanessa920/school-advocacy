@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support Mandarin Immersion at Marina Del Rey MS</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f5f7fa;
+      color: #1a1a2e;
+      min-height: 100vh;
+      padding: 24px 16px 56px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+      max-width: 660px;
+      margin: 0 auto;
+      padding: 28px 24px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #fff3e0;
+      color: #e65100;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 8px;
+      color: #0d1b2a;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+
+    /* ── Info fields ── */
+    .fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 480px) {
+      .fields { grid-template-columns: 1fr; }
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-group label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #555;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .field-group input {
+      border: 1.5px solid #d0d9e8;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 15px;
+      color: #1a1a2e;
+      font-family: inherit;
+      transition: border-color 0.2s;
+    }
+
+    .field-group input:focus {
+      outline: none;
+      border-color: #1a6fb5;
+    }
+
+    .field-group input::placeholder {
+      color: #aab;
+    }
+
+    /* ── Recipients ── */
+    .recipients {
+      background: #f0f7ff;
+      border: 1px solid #c8e0f8;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 20px;
+    }
+
+    .recipients strong {
+      display: block;
+      color: #1a6fb5;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+
+    .email-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .email-chips span {
+      background: #fff;
+      border: 1px solid #b0d0f0;
+      border-radius: 6px;
+      padding: 3px 7px;
+      font-size: 11px;
+      color: #2a5080;
+    }
+
+    /* ── Letter textarea ── */
+    .letter-label {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .letter-label label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #333;
+    }
+
+    .letter-label .hint {
+      font-size: 11px;
+      color: #999;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 420px;
+      border: 1.5px solid #d0d9e8;
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 13px;
+      line-height: 1.65;
+      color: #1a1a2e;
+      resize: vertical;
+      font-family: "Georgia", serif;
+      transition: border-color 0.2s;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: #1a6fb5;
+    }
+
+    .char-count {
+      font-size: 11px;
+      color: #bbb;
+      text-align: right;
+      margin-top: 4px;
+      margin-bottom: 20px;
+    }
+
+    /* ── Send button ── */
+    .send-btn {
+      display: block;
+      width: 100%;
+      background: #1a6fb5;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 17px;
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.1s;
+      letter-spacing: 0.01em;
+    }
+
+    .send-btn:active {
+      background: #155a94;
+      transform: scale(0.98);
+    }
+
+    .warning {
+      background: #fff8e1;
+      border: 1px solid #ffe082;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 12px;
+      color: #6d4c00;
+      margin-top: 12px;
+      line-height: 1.5;
+    }
+
+    .warning strong { color: #4e3500; }
+
+    .tip {
+      margin-top: 12px;
+      font-size: 12px;
+      color: #999;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid #eee;
+      margin: 24px 0;
+    }
+
+    .why h2 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0d1b2a;
+      margin-bottom: 8px;
+    }
+
+    .why p {
+      font-size: 13px;
+      color: #555;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+<div class="card">
+
+  <div class="badge">📢 Take Action Now</div>
+  <h1>Tell LAUSD: Bring Mandarin Immersion to Marina Del Rey Middle School</h1>
+  <p class="subtitle">
+    Fill in your name and school below, then tap the button to open your email app
+    with a pre-written letter addressed to LAUSD leadership. Sending takes about 10 seconds.
+  </p>
+
+  <!-- Name + School inputs -->
+  <div class="fields">
+    <div class="field-group">
+      <label for="parentName">Your Name</label>
+      <input type="text" id="parentName" placeholder="e.g. Jane Smith" autocomplete="name" />
+    </div>
+    <div class="field-group">
+      <label for="schoolName">Your Child's School</label>
+      <input type="text" id="schoolName" placeholder="e.g. Braddock Drive Elementary" />
+    </div>
+  </div>
+
+  <!-- Recipients -->
+  <div class="recipients">
+    <strong>📬 Sending to 17 LAUSD Leaders</strong>
+    <div class="email-chips">
+      <span>denise.collier@lausd.net</span>
+      <span>dbyrd1@lausd.net</span>
+      <span>andrew.jenkins@lausd.net</span>
+      <span>blanca.esquivel@lausd.net</span>
+      <span>crystal.dukes@lausd.net</span>
+      <span>lstephen@lausd.net</span>
+      <span>jmp1322@lausd.net</span>
+      <span>eip3143@lausd.net</span>
+      <span>norma.espana@lausd.net</span>
+      <span>franz.foldvary@lausd.net</span>
+      <span>jazmin.soto@lausd.net</span>
+      <span>roxanna.k.sosa@lausd.net</span>
+      <span>dab9296@lausd.net</span>
+      <span>bvalle@lausd.net</span>
+      <span>kennis.wong@lausd.net</span>
+      <span>ana.ramos@lausd.net</span>
+      <span>young.park@lausd.net</span>
+    </div>
+  </div>
+
+  <!-- Letter -->
+  <div class="letter-label">
+    <label for="letter">Your Letter</label>
+    <span class="hint">Feel free to personalize</span>
+  </div>
+  <textarea id="letter" spellcheck="true"></textarea>
+  <div class="char-count" id="charCount"></div>
+
+  <a class="send-btn" href="#" id="sendBtn" onclick="openMail(event)">
+    ✉️ &nbsp;Open My Email App to Send
+  </a>
+
+  <div class="warning">
+    <strong>On iPhone/Android:</strong> Tapping the button opens your default mail app (Gmail, Apple Mail, etc.) with the letter already filled in. Just hit <strong>Send</strong>. If nothing opens, make sure you have a default mail app set up on your phone.
+  </div>
+
+  <p class="tip">Your name and school will appear in the signature — nothing else is shared.</p>
+
+  <hr class="divider" />
+
+  <div class="why">
+    <h2>Why this matters</h2>
+    <p>
+      LAUSD is deciding where to expand the Mandarin Immersion middle school pathway.
+      Community surveys show 58% of MI families prefer Marina Del Rey Middle School — but
+      the decision isn't final. Every email from a parent in our community strengthens our case.
+    </p>
+  </div>
+
+</div>
+
+<script>
+  const TO_EMAILS = [
+    "denise.collier@lausd.net",
+    "dbyrd1@lausd.net",
+    "andrew.jenkins@lausd.net",
+    "blanca.esquivel@lausd.net",
+    "crystal.dukes@lausd.net",
+    "lstephen@lausd.net",
+    "jmp1322@lausd.net",
+    "eip3143@lausd.net",
+    "norma.espana@lausd.net",
+    "franz.foldvary@lausd.net",
+    "jazmin.soto@lausd.net",
+    "roxanna.k.sosa@lausd.net",
+    "dab9296@lausd.net",
+    "bvalle@lausd.net",
+    "kennis.wong@lausd.net",
+    "ana.ramos@lausd.net",
+    "young.park@lausd.net"
+  ];
+
+  const SUBJECT = "Community Request to Expand the Mandarin Immersion Middle School Pathway to Marina Del Rey Middle School";
+
+  function buildLetter(name, school) {
+    const sig = name
+      ? (school
+          ? name + "\n" + school + " Family\nConcerned and Invested Families of the LAUSD Mandarin Immersion Community"
+          : name + "\nConcerned and Invested Families of the LAUSD Mandarin Immersion Community")
+      : "[Your Name]\n[Your School] Family\nConcerned and Invested Families of the LAUSD Mandarin Immersion Community";
+
+    return `Dear Los Angeles Unified School District Leadership,
+
+We are writing as deeply invested families within the LAUSD Mandarin Immersion (MI) community to respectfully urge the district to reconsider the proposed expansion site for the Mandarin Immersion middle school pathway and instead designate Marina Del Rey Middle School as the expansion location.
+
+We recognize and appreciate LAUSD's efforts to grow and sustain dual language education programs. We share the district's vision of creating strong, equitable, and thriving multilingual pathways for students. After reviewing the community survey data, enrollment pipeline projections, geographic realities, and family retention concerns, we believe Marina Del Rey Middle School is the clear choice to ensure the long-term success and sustainability of the Mandarin Immersion pathway.
+
+The data and community feedback demonstrate several important realities:
+
+1. STRONG AND CLEAR COMMUNITY PREFERENCE
+
+When surveyed, participating families overwhelmingly supported Marina Del Rey Middle School as the preferred expansion site.
+
+Out of 190 participating families:
+  • 58% voted for Marina Del Rey Middle School
+  • 35% voted for Webster Middle School
+  •  6% voted for Palms Middle School
+
+This reflects a strong and unified community preference. Parent investment and engagement are essential to the success of language immersion programs, and the community has clearly identified Marina as the location most families can realistically and enthusiastically support.
+
+2. STRONGER LONG-TERM ENROLLMENT SUSTAINABILITY
+
+A successful immersion pathway depends on maintaining robust enrollment across multiple grade levels. Current pipeline data shows Marina Del Rey Middle School offers substantially stronger long-term viability and growth potential.
+
+Current Pipeline Data:
+  Grade Level     Marina Del Rey MS    Webster MS
+  4th Grade       11 families          19 families
+  3rd Grade       40 families          20 families
+  2nd Grade       23 families           9 families
+  1st Grade       21 families          15 families
+  Kindergarten    15 families           4 families
+
+The current 3rd-grade cohort alone demonstrates the potential for expansion into a second class within the next several years at Marina. In contrast, Webster's pipeline declines sharply in younger grades, raising concerns about long-term sustainability and retention.
+
+3. GEOGRAPHIC ACCESSIBILITY AND FAMILY LOGISTICS
+
+For working families, school proximity directly impacts whether participation in the immersion pathway remains feasible.
+
+Distance Comparison:
+  From Braddock Drive Elementary — Marina Del Rey MS: ~0.7 miles | Webster MS: ~3.2 miles
+  From Broadway Elementary       — Marina Del Rey MS: ~2.9 miles | Webster MS: ~3.4 miles
+
+These differences substantially affect commute times, transportation logistics, before- and after-school participation, and sibling coordination for working families.
+
+Many families manage multiple children across different schools. For Braddock families especially, assigning the pathway to Webster creates major logistical barriers that may make continued participation impossible. In many cases, families may instead pursue transfers, charter schools, or private school options closer to home.
+
+4. ENVIRONMENTAL AND HEALTH CONSIDERATIONS
+
+Families also have significant concerns regarding the Webster location's close proximity to the 405 freeway and the associated long-term exposure to heavy traffic-related air pollution.
+
+Research has consistently demonstrated associations between freeway-adjacent school environments and increased respiratory concerns in children, including asthma and reduced air quality exposure outcomes. The Office of Environmental Health Hazard Assessment (OEHHA) 2021 CalEnviroScreen 4.0 report states: "A California study found that vehicular emissions were associated with cardiovascular hospitalizations for elderly, as well as respiratory hospitalizations for children (Ebisu et al., 2019)." (CalEnviroScreen 4.0, page 100 — https://oehha.ca.gov)
+
+Many families have expressed that this environmental factor weighs heavily in their decision-making process regarding middle school placement. While we understand all urban schools face environmental challenges, parents strongly prefer a location that minimizes unnecessary exposure concerns whenever possible.
+
+5. RETAINING FAMILIES WITHIN LAUSD
+
+Perhaps most importantly, Marina Del Rey Middle School represents the option most likely to retain committed immersion families within LAUSD.
+
+Many families supporting Marina do not view Webster as a workable alternative due to distance, transportation burdens, sibling logistics, and environmental concerns. If Marina is not selected, a substantial number of families may leave the immersion pathway entirely or exit the district for charter or private school programs.
+
+We respectfully ask LAUSD leadership to view this decision not simply as a site placement issue, but as a long-term investment in the success, sustainability, and retention of one of the district's valued language immersion programs.
+
+Marina Del Rey Middle School offers:
+  • Stronger projected enrollment sustainability
+  • Greater geographic accessibility
+  • Higher parent support and engagement
+  • Better long-term retention potential
+  • A location more aligned with the daily realities of participating families
+
+We greatly appreciate your consideration and your continued commitment to multilingual education. We hope to partner collaboratively with LAUSD to ensure the Mandarin Immersion pathway continues to thrive for current and future students.
+
+Sincerely,
+${sig}`;
+  }
+
+  const textarea = document.getElementById("letter");
+  const charCount = document.getElementById("charCount");
+  const nameInput = document.getElementById("parentName");
+  const schoolInput = document.getElementById("schoolName");
+
+  function refreshLetter() {
+    textarea.value = buildLetter(nameInput.value.trim(), schoolInput.value.trim());
+    charCount.textContent = textarea.value.length + " characters";
+  }
+
+  nameInput.addEventListener("input", refreshLetter);
+  schoolInput.addEventListener("input", refreshLetter);
+  textarea.addEventListener("input", () => {
+    charCount.textContent = textarea.value.length + " characters";
+  });
+
+  // Initialize on load
+  refreshLetter();
+
+  function openMail(e) {
+    e.preventDefault();
+    const name = nameInput.value.trim();
+    const body = textarea.value.trim();
+    if (!name) {
+      nameInput.focus();
+      nameInput.style.borderColor = "#e53935";
+      nameInput.placeholder = "⚠️ Please enter your name";
+      setTimeout(() => { nameInput.style.borderColor = ""; }, 2000);
+      return;
+    }
+    if (!body) { alert("Letter is empty!"); return; }
+    const mailto =
+      "mailto:" + encodeURIComponent(TO_EMAILS.join(",")) +
+      "?subject=" + encodeURIComponent(SUBJECT) +
+      "&body=" + encodeURIComponent(body);
+    window.location.href = mailto;
+  }
+</script>
+</body>
+</html>
